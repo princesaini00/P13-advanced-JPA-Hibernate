@@ -1,0 +1,178 @@
+package com.advanced.jpahibernate.cruddemo;
+
+import java.util.List;
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+
+import com.advanced.jpahibernate.cruddemo.dao.AppDAO;
+import com.advanced.jpahibernate.cruddemo.entity.Course;
+import com.advanced.jpahibernate.cruddemo.entity.Instructor;
+import com.advanced.jpahibernate.cruddemo.entity.InstructorDetail;
+
+@SpringBootApplication
+public class CruddemoApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(CruddemoApplication.class, args);
+	}
+
+	@Bean
+	public CommandLineRunner commandLineRunner(AppDAO theAppDAO) {
+		return runner -> {
+			// createInstructor(theAppDAO);
+			// findInstructor(theAppDAO);
+			// deleteInstructor(theAppDAO);
+			// findInstructorDetail(theAppDAO);
+			// deleteInstructorDetail(theAppDAO);
+			// createInstructorWithCourses(theAppDAO);
+			// findInstructorWithCourses(theAppDAO);
+			// findCoursesForInstructor(theAppDAO);
+			// findInstructorWithCoursesJoinFetch(theAppDAO);
+			// updateInstructor(theAppDAO);
+			// updateCourse(theAppDAO);
+			deleteCourse(theAppDAO);
+		};
+	}
+
+	private void deleteCourse(AppDAO theAppDAO) {
+		int theId = 10;
+		System.out.println("Deleting Course Id: " + theId);
+		theAppDAO.deleteCourseById(theId);
+		System.out.println("Deleted Successfully...");
+	}
+
+	// private void updateCourse(AppDAO theAppDAO) {
+	// 	int theId = 11;
+	// 	System.out.println("Looking for Course Id: " + theId);
+	// 	Course theCourse = theAppDAO.findCourseById(theId);
+
+	// 	System.out.println("Updating Course Id: " + theId);
+	// 	theCourse.setTitle("Have Fun");
+	// 	theAppDAO.update(theCourse);
+	// 	System.out.println("Done..");
+	// }
+
+	// private void updateInstructor(AppDAO theAppDAO) {
+	// 	int theId = 1;
+	// 	System.out.println("Looking for Instructor Id: " + theId);
+	// 	Instructor theInstructor = theAppDAO.findInstructorById(theId);
+
+	// 	System.out.println("Updating Instructor Id: " + theId);
+	// 	theInstructor.setLastName("Megha");
+	// 	theAppDAO.update(theInstructor);
+	// 	System.out.println("Done..");
+	// }
+
+	// private void findInstructorWithCoursesJoinFetch(AppDAO theAppDAO) {
+	// 	int theId = 1;
+	// 	System.out.println("Looking for Instructor Id: " + theId);
+	// 	Instructor instructor = theAppDAO.findInstructorByIdJoinFetch(theId);
+	// 	System.out.println("Instructor Found: " + instructor);
+	// 	System.out.println("Associated Courses: " + instructor.getCourses());
+	// 	System.out.println("Done...");
+	// }
+
+	// private void findCoursesForInstructor(AppDAO theAppDAO) {
+	// 	int theId = 1;
+	// 	System.out.println("Looking for Instructor Id: " + theId);
+	// 	Instructor theInstructor = theAppDAO.findInstructorById(theId);
+	// 	System.out.println("Instructor Found: " + theInstructor);
+	// 	// find courses using id
+	// 	List<Course> courses = theAppDAO.findCoursesByInstructorId(theId);
+	// 	theInstructor.setCourses(courses);
+	// 	System.out.println("List of Courses: " + theInstructor.getCourses());
+	// 	System.out.println("Done...");
+	// }
+
+	// private void findInstructorWithCourses(AppDAO theAppDAO) {
+	// 	int theId = 1;
+	// 	System.out.println("Looking for Instructor Id: " + theId);
+	// 	Instructor theInstructor = theAppDAO.findInstructorById(theId);
+	// 	System.out.println("Instructor Found: " + theInstructor);
+	// 	System.out.println("Associated Courses: " + theInstructor.getCourses());
+	// 	System.out.println("Done...");
+	// }
+
+	// private void createInstructorWithCourses(AppDAO theAppDAO) {
+	// 	// create instructor
+	// 	Instructor tempInstructor = 
+	// 	new Instructor("Lucifer", "King", "king@gmail.com");
+
+	// 	// create the instructor details
+	// 	InstructorDetail tempInstructorDetail = 
+	// 	new InstructorDetail("http://www.kingofhell.com/youtube", "Play Kill");
+
+	// 	// Associate the objects
+	// 	tempInstructor.setInstructorDetail(tempInstructorDetail);
+
+	// 	// create some courses
+	// 	Course tempCourse1 = new Course("Master Play");
+	// 	Course tempCourse2 = new Course("Master Kill");
+
+	// 	// add courses to instructor
+	// 	tempInstructor.add(tempCourse1);
+	// 	tempInstructor.add(tempCourse2);
+
+	// 	// save the instructor, will save courses and details both due to cascading
+	// 	System.out.println("Saving Instructor: " + tempInstructor);
+	// 	System.out.println("The Courses: " + tempInstructor.getCourses());
+	// 	theAppDAO.save(tempInstructor);
+
+	// 	System.out.println("Done...");
+	// }
+
+	// private void deleteInstructorDetail(AppDAO theAppDAO) {
+	// 	int theId = 3;
+	// 	System.out.println("Deleting Instructor Detail Id: " + theId);
+	// 	theAppDAO.deleteInstructorDetailById(theId);
+	// 	System.out.println("Instructor Detail Deleted Successfully!!");
+	// }
+
+	// private void findInstructorDetail(AppDAO theAppDAO) {
+	// 	int theId = 2;
+	// 	System.out.println("Looking for Instructor Detail Id: " + theId);
+	// 	InstructorDetail tempInstructorDetail = theAppDAO.findInstructorDetailById(theId);
+	// 	System.out.println("Instructor Detail found: " + tempInstructorDetail);
+	// 	System.out.println("Associated Instructor: " + tempInstructorDetail.getInstructorn());
+	// }
+
+	// private void deleteInstructor(AppDAO theAppDAO) {
+	// 	int theId = 1;
+	// 	System.out.println("Deleting Instructor Id: " + theId);
+	// 	theAppDAO.deleteInstructorById(theId);
+	// 	System.out.println("Deleted Successfully!!");
+	// }
+
+	// private void findInstructor(AppDAO theAppDAO) {
+	// 	int theId = 2;
+
+	// 	System.out.println("Finding the instructor with Id: " + theId);
+	// 	Instructor theInstructor = theAppDAO.findInstructorById(theId);
+
+	// 	System.out.println("Instructor Found: " + theInstructor);
+	// 	System.out.println("Associated Instructor Details: " + theInstructor.getInstructorDetail());
+	// }
+
+	// private void createInstructor(AppDAO theAppDAO) {
+	// 	// create instructor
+	// 	Instructor tempInstructor = 
+	// 	new Instructor("Toe", "Maid", "toe@gmail.com");
+
+	// 	// create the instructor details
+	// 	InstructorDetail tempInstructorDetail = 
+	// 	new InstructorDetail("http://www.mylearning.com/youtube", "calisthenics");
+
+	// 	// Associate the objects
+	// 	tempInstructor.setInstructorDetail(tempInstructorDetail);
+
+	// 	// save the instructor
+	// 	System.out.println("Saving Instructor: " + tempInstructor);
+	// 	theAppDAO.save(tempInstructor);
+
+	// 	System.out.println("Done...");
+	// }
+
+}
